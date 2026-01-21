@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件管理后台</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>文件管理后台</h1>
+            <div class="header-actions">
+                <a class="link-button" href="/">返回下载页</a>
+            </div>
+        </header>
+        <section class="panel">
+            <div class="panel-title">上传文件</div>
+            <form id="uploadForm" class="upload-form">
+                <input id="fileInput" type="file" name="file" />
+                <button class="primary-button" type="submit">上传</button>
+            </form>
+        </section>
+        
+        <!-- 上传进度弹窗 -->
+        <div id="uploadOverlay" class="overlay hidden">
+            <div class="overlay-card">
+                <div class="overlay-title">正在上传</div>
+                <div id="uploadFileName" class="overlay-subtitle">filename.zip</div>
+                
+                <div class="progress-row">
+                    <div class="spinner"></div>
+                    <div class="progress">
+                        <div id="uploadProgressBar" class="progress-bar" style="width: 0%"></div>
+                    </div>
+                    <div id="uploadProgressText" class="progress-text">0%</div>
+                </div>
+
+                <div class="overlay-actions">
+                    <button id="cancelUploadButton" class="danger-button">取消</button>
+                </div>
+            </div>
+        </div>
+        <section class="panel">
+            <div class="panel-title">文件列表</div>
+            <div id="emptyHint" class="hint hidden">暂无文件。</div>
+            <table class="file-table">
+                <thead>
+                    <tr>
+                        <th>文件名</th>
+                        <th>大小</th>
+                        <th>更新时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="fileList"></tbody>
+            </table>
+        </section>
+    </div>
+    <script src="/static/admin.js"></script>
+</body>
+</html>

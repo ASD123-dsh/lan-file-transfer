@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>局域网文件下载</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>局域网文件下载</h1>
+            <div class="header-actions">
+                <button id="chooseFolderButton" class="link-button">选择保存位置</button>
+                <button id="clearFolderButton" class="link-button hidden">清除选择</button>
+                <span id="folderStatus" class="hint">未选择（将使用浏览器默认下载行为）</span>
+                <button id="refreshButton" class="primary-button">刷新</button>
+                <a class="link-button" href="/admin">进入后台</a>
+            </div>
+        </header>
+        <section class="panel">
+            <div class="panel-title">可下载文件</div>
+            <div id="emptyHint" class="hint hidden">暂无文件，请联系分享者。</div>
+            <table class="file-table">
+                <thead>
+                    <tr>
+                        <th>文件名</th>
+                        <th>大小</th>
+                        <th>更新时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="fileList"></tbody>
+            </table>
+        </section>
+    </div>
+    <div id="downloadProgressOverlay" class="overlay hidden">
+        <div class="overlay-card">
+            <div class="overlay-title">正在下载</div>
+            <div class="overlay-subtitle" id="downloadFileName"></div>
+            <div class="progress-row">
+                <div class="spinner" id="downloadSpinner"></div>
+                <div class="progress">
+                    <div class="progress-bar" id="downloadProgressBar"></div>
+                </div>
+                <div class="progress-text" id="downloadProgressText">0%</div>
+            </div>
+            <div class="overlay-actions">
+                <button id="cancelDownloadButton" class="danger-button">取消</button>
+            </div>
+            <div class="hint" id="downloadHint"></div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
